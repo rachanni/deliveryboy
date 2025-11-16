@@ -1,0 +1,70 @@
+1. Create a file named .gitignore in your project's root directory-
+   touch .gitignore
+
+   open the .gitignore file and list down all file/directory you don't want to push.
+   vim .gitignore -> It will open the file using vim editor.
+   Press i to enter into insert mode
+   now list down file/directory you don't want to be tracked.
+
+  .idea/
+  target/
+
+
+asus@DESKTOP-J0REGFR MINGW64 /d/learningkafka (master)
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+        Producer and Consumer application.txt
+        deliveryboy/
+        enduser/
+        kafka-essential-commands.txt
+        proper push to git hub.txt
+
+
+
+
+
+2. Initialize git repository
+   git init -> It will create .git folder or In another word, it will initialize empty git repository.
+
+3. add untracked files to staging area
+   git add .
+
+
+4. commit your file
+   git commit -m "Useful Commit Message"
+   
+   git commit -m "1. Created two microservices a. deliveryboy -> producing event to broker  b. enduser -> consuming event from broker"
+
+5. create git hub repository 
+   note down the url -> https://github.com/rachanni/deliveryboy.git
+
+6. connect your local repository to the remote repository
+   git remote add origin https://github.com/rachanni/deliveryboy.git
+
+7. Push your code
+   git branch -M main
+   git push -u origin main
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
