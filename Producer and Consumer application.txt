@@ -1,0 +1,113 @@
+Producer application-
+----------------------------------
+
+1. created two microservices a. deliveryboy -> produce message to broker  b. enduser  ->  consume message from broker
+2. Created a configuration class "ProducerConfig" -> contains a method responsible to create topic
+   Method ->  public NewTopic topic() -> return type NewTopic
+              topic name -> location-update-topic
+3. Created a controller class "LocationController" -> responsible to generate co-ordinate and handle HTTP request
+   class level url -> http://localhost:8081/location
+   method level url -> POST  http://localhost:8081/location/update -> It will generate event 
+   Define a method -> public ResponseEntity<?> updateLocation()
+
+4. Define a class "KafkaProducerService" -> responsible to send event or message to broker
+   Define a method -> public boolean updateLocation(String location) -> It will KafkaTemplate object to send message to broker
+   kafkaTemplate.send(KafkaConstants.LOCATION_TOPIC_NAME, location) 
+   KafkaConstants.LOCATION_TOPIC_NAME -> topic name 
+   location -> co-ordinate
+
+5. Configure properties of producer
+
+application.properties
+----------------------------
+
+spring.application.name=deliveryboy
+# Producer Configuration
+
+server.port=8081
+spring.kafka.producer.bootstrap-servers=localhost:9092
+spring.kafka.producer.key-serializer=org.apache.kafka.common.serialization.StringSerializer
+spring.kafka.producer.value-serializer=org.apache.kafka.common.serialization.StringSerializer
+
+
+
+
+Consumer application-
+-------------------------------------
+
+
+6. Define a class -> KafkaConsumerConfig -> responsible to consume event or message
+   contains a method -> public void consumeUpdatedLocation(String updatedLocation) -> responsible to consume event
+   We have to use KafkaListener so that this method can consume event
+
+    @KafkaListener(topics = ConsumerConstants.LOCATION_UPDATE_TOPIC, groupId = ConsumerConstants.GROUP_ID)
+    public void consumeUpdatedLocation(String updatedLocation) {
+
+
+        System.out.println(updatedLocation);
+
+    }
+
+
+LOCATION_UPDATE_TOPIC -> topic name
+ConsumerConstants.GROUP_ID -> groupId
+
+
+7. Configure Consumer properties
+
+
+application.properties
+------------------------
+
+
+spring.application.name=enduser
+# Consumer Configuration
+
+server.port=8082
+spring.kafka.consumer.bootstrap-servers=localhost:9092
+spring.kafka.consumer.group-id=group-1
+spring.kafka.consumer.auto-offset-reset=earliest
+spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer
+spring.kafka.consumer.value-deserializer=org.apache.kafka.common.serialization.StringDeserializer
+
+
+8. producer application dependency
+   spring-boot-starter-web -> so that we can update location through HTTP request
+   spring-kafka -> so that we can Publish, subscribe, store, and process streams of records.
+
+9. consumer application dependency
+
+   spring-boot-starter-web
+   spring-kafka -> so that we can Publish, subscribe, store, and process streams of records.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

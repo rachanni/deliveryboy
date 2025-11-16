@@ -1,0 +1,33 @@
+Windows-
+
+---------------------------------
+1. Create a new topic
+   C:\kafka_2.13-3.6.1>bin\windows\kafka-topics.bat --create --topic user-topic --bootstrap-server localhost:9092
+   Created topic user-topic.
+
+
+2. Produce event to the topic
+
+   Let's produce event to user-topic-
+
+   C:\kafka_2.13-3.6.1>bin\windows\kafka-console-producer.bat --topic user-topic --bootstrap-server localhost:9092
+>hi
+>this is my first event.
+>this is my second event.
+
+
+3. Read the event
+
+C:\kafka_2.13-3.6.1>bin\windows\kafka-console-consumer.bat --topic user-topic --from-beginning --bootstrap-server localhost:9092
+hi
+this is my first event.
+this is my second event.
+
+
+
+
+
+
+
+
+
